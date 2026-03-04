@@ -72,7 +72,6 @@ button:hover {
 <div class="container">
     <h1>Body Metrics & Calories Calculator (SHA PROJECT)</h1>
 
-    <!-- BMI Calculator -->
     <div class="section">
         <h2>Body Mass Index (BMI) Calculator</h2>
         <input type="number" id="bmiWeight" placeholder="Weight (kg)">
@@ -81,7 +80,6 @@ button:hover {
         <div class="result" id="bmiResult"></div>
     </div>
 
-    <!-- Ideal Weight -->
     <div class="section">
         <h2>Ideal Weight</h2>
         <input type="number" id="idealHeight" placeholder="Height (cm)">
@@ -89,7 +87,6 @@ button:hover {
         <div class="result" id="idealResult"></div>
     </div>
 
-    <!-- Daily Calorie Needs -->
     <div class="section">
         <h2>Daily Calorie Needs</h2>
         <input type="number" id="calWeight" placeholder="Weight (kg)">
@@ -132,7 +129,6 @@ function calculateBMI() {
     else if (bmi < 29.9) category = "Overweight";
     else category = "Obese";
 
-    // إضافة متوسط BMI صحي
     let avgBMI = (18.5 + 24.9) / 2;
 
     document.getElementById("bmiResult").innerText =
@@ -147,7 +143,6 @@ function calculateIdealWeight() {
         return;
     }
 
-    // BMI range for healthy weight
     let minWeight = 18.5 * (height * height);
     let maxWeight = 24.9 * (height * height);
     let avgWeight = (minWeight + maxWeight) / 2;
@@ -178,7 +173,6 @@ function calculateCalories() {
 
     let tdee = bmr * activity;
 
-    // إضافة نطاق ±10%
     let minCalories = Math.round(tdee * 0.9);
     let maxCalories = Math.round(tdee * 1.1);
     let avgCalories = Math.round(tdee);

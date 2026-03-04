@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI + Health Calculators</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section {
+    margin-bottom: 40px;
+}
+
+.section h2 {
+    margin-bottom: 15px;
+    color: #4e73df;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #4e73df;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #2e59d9;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Body Metrics & Calories Calculator (SHA PROJECT)</h1>
+
+    <!-- BMI Calculator -->
+    <div class="section">
+        <h2>Body Mass Index (BMI) Calculator</h2>
+        <input type="number" id="bmiWeight" placeholder="Weight (kg)">
+        <input type="number" id="bmiHeight" placeholder="Height (cm)">
+        <button onclick="calculateBMI()">Calculate BMI</button>
+        <div class="result" id="bmiResult"></div>
+    </div>
+
+    <!-- Ideal Weight -->
+    <div class="section">
+        <h2>Ideal Weight</h2>
+        <input type="number" id="idealHeight" placeholder="Height (cm)">
+        <button onclick="calculateIdealWeight()">Calculate Ideal Weight</button>
+        <div class="result" id="idealResult"></div>
+    </div>
+
+    <!-- Daily Calorie Needs -->
+    <div class="section">
+        <h2>Daily Calorie Needs</h2>
+        <input type="number" id="calWeight" placeholder="Weight (kg)">
+        <input type="number" id="calHeight" placeholder="Height (cm)">
+        <input type="number" id="calAge" placeholder="Age">
+        
+        <select id="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+
+        <select id="activity">
+            <option value="1.2">Sedentary (little/no exercise)</option>
+            <option value="1.375">Light exercise (1-3 days/week)</option>
+            <option value="1.55">Moderate exercise (3-5 days/week)</option>
+            <option value="1.725">Heavy exercise (6-7 days/week)</option>
+            <option value="1.9">Very heavy exercise (twice/day)</option>
+        </select>
+
+        <button onclick="calculateCalories()">Calculate Calories</button>
+        <div class="result" id="calorieResult"></div>
+    </div>
+</div>
+
+<script>
+function calculateBMI() {
+    let weight = parseFloat(document.getElementById("bmiWeight").value);
+    let height = parseFloat(document.getElementById("bmiHeight").value) / 100;
+
+    if (!weight || !height) {
+        document.getElementById("bmiResult").innerText = "Please enter valid values.";
+        return;
+    }
+
+    let bmi = weight / (height * height);
+    let category = "";
+
+    if (bmi < 18.5) category = "Underweight";
+    else if (bmi < 24.9) category = "Normal weight";
+    else if (bmi < 29.9) category = "Overweight";
+    else category = "Obese";
+
+    // إضافة متوسط BMI صحي
+    let avgBMI = (18.5 + 24.9) / 2;
+
+    document.getElementById("bmiResult").innerText =
+        `Your BMI is ${bmi.toFixed(1)} (${category}). Average healthy BMI: ${avgBMI.toFixed(1)}`;
+}
+
+function calculateIdealWeight() {
+    let height = parseFloat(document.getElementById("idealHeight").value) / 100;
+
+    if (!height) {
+        document.getElementById("idealResult").innerText = "Please enter a valid height.";
+        return;
+    }
+
+    // BMI range for healthy weight
+    let minWeight = 18.5 * (height * height);
+    let maxWeight = 24.9 * (height * height);
+    let avgWeight = (minWeight + maxWeight) / 2;
+
+    document.getElementById("idealResult").innerText =
+        `Ideal weight range: ${minWeight.toFixed(1)} kg – ${maxWeight.toFixed(1)} kg (average: ${avgWeight.toFixed(1)} kg)`;
+}
+
+function calculateCalories() {
+    let weight = parseFloat(document.getElementById("calWeight").value);
+    let height = parseFloat(document.getElementById("calHeight").value);
+    let age = parseFloat(document.getElementById("calAge").value);
+    let gender = document.getElementById("gender").value;
+    let activity = parseFloat(document.getElementById("activity").value);
+
+    if (!weight || !height || !age) {
+        document.getElementById("calorieResult").innerText = "Please fill all fields.";
+        return;
+    }
+
+    let bmr;
+
+    if (gender === "male") {
+        bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+    } else {
+        bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+    }
+
+    let tdee = bmr * activity;
+
+    // إضافة نطاق ±10%
+    let minCalories = Math.round(tdee * 0.9);
+    let maxCalories = Math.round(tdee * 1.1);
+    let avgCalories = Math.round(tdee);
+
+    document.getElementById("calorieResult").innerText =
+        `Your daily calorie needs: ${avgCalories} kcal/day (range: ${minCalories} – ${maxCalories} kcal)`;
+}
+</script>
+
+</body>
+</html>
